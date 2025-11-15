@@ -33,7 +33,7 @@ const SecoundOfHome = (DashBoardReport) => {
         opacity: 0.1,
       },
     },
-    colors: ["#51e5a8"],
+    colors: ["#3772FF"],
     plotOptions: {
       radialBar: {
         offsetY: 10,
@@ -51,7 +51,7 @@ const SecoundOfHome = (DashBoardReport) => {
             show: false,
           },
           value: {
-            color: "#5e5873",
+            color: "",
             fontFamily: "Montserrat",
             fontSize: "2.86rem",
             fontWeight: "600",
@@ -81,11 +81,11 @@ const SecoundOfHome = (DashBoardReport) => {
       },
     },
   };
-  const ANumber =
-    DashBoardReport?.DashBoardReport?.activeUserPercent &&
-    DashBoardReport?.DashBoardReport?.activeUserPercent != undefined
-      ? DashBoardReport?.DashBoardReport?.activeUserPercent.slice(0, 4)
-      : 1;
+const ANumber =
+  DashBoardReport?.DashBoardReport?.reserveAcceptPercent != null
+    ? Number(DashBoardReport.DashBoardReport.reserveAcceptPercent).toFixed(2)
+    : 1;
+
   const series = [ANumber];
 
   return DashBoardReport !== null ? (
@@ -100,7 +100,6 @@ const SecoundOfHome = (DashBoardReport) => {
           series={series}
           type="radialBar"
           height={245}
-          
         />
       </CardBody>
       <Row className="border-top text-center mx-0">

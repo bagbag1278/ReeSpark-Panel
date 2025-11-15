@@ -33,18 +33,18 @@ const ThirdPageOfHome = (DashBoardReport) => {
         opacity: 0.1,
       },
     },
-    colors: ["#51e5a8"],
+    colors: ["#3772FF"],
     plotOptions: {
       radialBar: {
         offsetY: 10,
         startAngle: -150,
         endAngle: 150,
         hollow: {
-          size: "77%",
+          size: "70%",
         },
         track: {
           background: "#ebe9f1",
-          strokeWidth: "50%",
+          strokeWidth: "0%",
         },
         dataLabels: {
           name: {
@@ -77,15 +77,15 @@ const ThirdPageOfHome = (DashBoardReport) => {
     },
     grid: {
       padding: {
-        bottom: 30,
+        bottom: 10,
       },
     },
   };
-  const ANumber =
-    DashBoardReport?.DashBoardReport?.reserveAcceptPercent &&
-    DashBoardReport?.DashBoardReport?.reserveAcceptPercent != undefined
-      ? DashBoardReport?.DashBoardReport?.reserveAcceptPercent.slice(0, 4)
-      : 1;
+const ANumber =
+  DashBoardReport?.DashBoardReport?.reserveAcceptPercent != null
+    ? Number(DashBoardReport.DashBoardReport.reserveAcceptPercent).toFixed(2)
+    : 1;
+
   const series = [ANumber];
 
   return DashBoardReport !== null ? (
@@ -104,7 +104,7 @@ const ThirdPageOfHome = (DashBoardReport) => {
       </CardBody>
       <Row className="border-top text-center mx-0">
         <Col xs="4" className="border-end py-1">
-          <CardText className="text-primary mb-0">کل رزرو ها</CardText>
+          <CardText className=" mb-0">کل رزرو ها</CardText>
           <h3 className="fw-bolder mb-0">
             {DashBoardReport?.DashBoardReport?.allReserve &&
             DashBoardReport?.DashBoardReport?.allReserve != undefined

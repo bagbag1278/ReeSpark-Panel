@@ -32,7 +32,7 @@ import { useFormik } from "formik";
 import { useLogin } from "../core/services/api/auth/Login.api";
 import { validationSchema } from "../core/services/validation/auth/auth";
 import { getItem, setItem } from "../core/services/storage/storage.api";
-import Toast from "react-hot-toast";
+import  Toast  from "react-hot-toast";
 import { useEffect } from "react";
 import CustomSpinner from "../components/common/CustomSpiner";
 
@@ -157,7 +157,7 @@ const Login = () => {
               </g>
             </g>
           </svg>
-          <h2 className="brand-text text-primary ms-1">ریکت گایز</h2>
+          <h2 className="brand-text text-primary ms-1">ری اسپارک</h2>
         </Link>
         <Col className="d-none d-lg-flex align-items-center p-5" lg="8" sm="12">
           <div className="w-100 d-lg-flex align-items-center justify-content-center px-5">
@@ -171,7 +171,7 @@ const Login = () => {
         >
           <Col className="px-xl-2 mx-auto" sm="8" md="6" lg="12">
             <CardTitle tag="h2" className="fw-bold mb-1 text-primary">
-              به پنل ریکت گایز خوش آمدید
+ به پنل ادمین ری اسپارک خوش امدید
             </CardTitle>
             <CardText className="mb-2">
               لطفاً وارد حساب کاربری خود شوید و ماجراجویی را آغاز کنید.
@@ -216,7 +216,9 @@ const Login = () => {
                 />
 
                 {formik.errors.password && (
-                  <div className="text-danger">{formik.errors.password}</div>
+                  <div className="text-danger">
+                    {formik.errors.password}
+                  </div>
                 )}
               </div>
               <div className="form-check mb-1">
@@ -276,4 +278,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Login

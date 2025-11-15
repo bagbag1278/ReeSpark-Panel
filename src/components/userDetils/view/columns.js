@@ -205,9 +205,11 @@ export const columns2 = [
               to={`/CourseListPage/${row.courseId}`}
               title={row.title}
             >
-              {row.title.length > 15
-                ? row.title.substring(0, 15) + "..."
-                : row.title}
+              {row.title
+                ? row.title.length > 15
+                  ? row.title.substring(0, 15) + "..."
+                  : row.title
+                : "---"}
             </NavLink>
           </div>
         </div>
@@ -229,9 +231,11 @@ export const columns2 = [
               className="d-block fw-bold text-truncate"
               title={row?.describe} // تولتیپ برای نمایش متن کامل
             >
-              {row.describe.length > 20
-                ? row.describe.slice(0, 20) + "..."
-                : row.describe}
+              {row.title
+                ? row.title.length > 15
+                  ? row.title.substring(0, 15) + "..."
+                  : row.title
+                : "---"}
             </span>
           </div>
         </div>

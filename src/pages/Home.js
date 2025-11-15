@@ -11,7 +11,7 @@ import {
 import { Row, Col } from "reactstrap";
 
 import { ThemeColors } from "@src/utility/context/ThemeColors";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import StatsCard from "../@core/components/state-card/StatsCard";
 import CardCongratulations from "../@core/components/can-card/CardCongratulations";
 import "@styles/react/libs/charts/apex-charts.scss";
@@ -26,8 +26,16 @@ import {
 import SubscribersGained from "../components/subscribe/SubscribersGained";
 import SecoundOfHome from "../components/home/SecoundOfHome";
 import StatsHorizontal from "../@core/components/widgets/stats/StatsHorizontal";
-import { FileText, Shield, User, UserCheck, UserMinus, Users, UserX } from "react-feather";
-import { useGetAllUsers } from "../core/services/api/Admin/handelUsers";
+import {
+  FileText,
+  Shield,
+  User,
+  UserCheck,
+  UserMinus,
+  Users,
+  UserX,
+} from "react-feather";
+import { useGetAllNewsList, useGetAllUsers } from "../core/services/api/Admin/handelUsers";
 
 const Home = () => {
   // ** Context
@@ -35,10 +43,11 @@ const Home = () => {
   const { data: DashBoardReport } = useDashBoardReport();
   const { colors } = useContext(ThemeColors);
   const { data } = useLandingReport();
-    const { data: Admin } = useGetAllUsers({
-      roleId: 1,
-    });
-    const totalAdminStor = Admin?.totalCount;
+  const { data: Admin } = useGetAllUsers({
+    roleId: 1,
+  });
+  const totalAdminStor = Admin?.totalCount;
+
   return (
     <div>
       <Row className="match-height">
@@ -52,12 +61,10 @@ const Home = () => {
       <Row>
         <Col xl="4" md="12" xs="12">
           <StatsHorizontal
-            color="warning"
+            color="danger"
             statTitle=" تعداد خبر ها"
             icon={<FileText size={25} />}
-            renderStats={
-              <h3 className="fw-bolder mb-75">{data && data.newsCount}</h3>
-            }
+            renderStats={<h3 className="fw-bolder mb-75">9</h3>}
           />
         </Col>
         <Col xl="4" md="12" xs="12">
@@ -75,9 +82,7 @@ const Home = () => {
             color="success"
             statTitle={<span className="">تعداد ادمین</span>}
             icon={<UserCheck size={25} />}
-            renderStats={
-              <h3 className="fw-bolder mb-75 ">{totalAdminStor}</h3>
-            }
+            renderStats={<h3 className="fw-bolder mb-75 ">{totalAdminStor}</h3>}
           />
         </Col>
       </Row>

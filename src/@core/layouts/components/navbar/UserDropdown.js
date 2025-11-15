@@ -85,9 +85,9 @@ const UserDropdown = () => {
             Mehrab
           </span>
           <span className="user-status">
-            {Roles.includes("Administrator") && Roles.includes("Teacher")
+            {Roles.includes("Admin") && Roles.includes("Teacher")
               ? "ادمین و استاد"
-              : Roles.includes("Administrator")
+              : Roles.includes("Admin")
               ? "ادمین"
               : Roles.includes("Teacher")
               ? "استاد"
