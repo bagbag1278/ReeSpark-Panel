@@ -42,7 +42,14 @@ const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
-
+const CourseAssistancePage = lazy(() =>
+  import("../../pages/CourseAssistancePage")
+);
+const DepartmentPage = lazy(() => import("../../pages/DepartmentPage"));
+const BuildingPage = lazy(() => import("../../pages/BuildingPage"));
+const StatusListPage = lazy(() => import("../../pages/StatusListPage"));
+const CourseGroupPage = lazy(() => import("../../pages/CourseGroupPage"));
+const CourseLevelPage = lazy(() => import("../../pages/CourseLevelPage"));
 // ** Merge Routes
 const Routes = [
   {
@@ -93,6 +100,30 @@ const Routes = [
   {
     path: "/NewsListPage/:id",
     element: <NewsDetailPage />,
+  },
+  {
+    path: "/CourseGroupPage",
+    element: <CourseGroupPage />,
+  },
+  {
+    path: "/CourseLevelPage",
+    element: <CourseLevelPage />,
+  },
+  {
+    path: "/StatusListPage",
+    element: <StatusListPage />,
+  },
+  {
+    path: "/CourseAssistancePage",
+    element: <CourseAssistancePage />,
+  },
+    {
+    path: "/BuildingPage",
+    element: <BuildingPage />,
+  },
+    {
+    path: "/DepartmentPage",
+    element: <DepartmentPage />,
   },
   {
     path: "/Comment",

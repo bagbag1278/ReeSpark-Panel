@@ -40,11 +40,11 @@ const ThirdPageOfHome = (DashBoardReport) => {
         startAngle: -150,
         endAngle: 150,
         hollow: {
-          size: "70%",
+          size: "77%",
         },
         track: {
           background: "#ebe9f1",
-          strokeWidth: "0%",
+          strokeWidth: "70%",
         },
         dataLabels: {
           name: {

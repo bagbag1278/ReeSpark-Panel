@@ -69,7 +69,7 @@ const Login = () => {
             setItem("roles", data.roles);
             console.log(data.roles, "data roles");
             const roles = localStorage.getItem("roles");
-            if (roles.includes("Administrator" || "Referee")) {
+            if (roles.includes("admin" || "Referee")) {
               Toast.success("ورود با موفقیت انجام شد");
 
               navigate("/home");

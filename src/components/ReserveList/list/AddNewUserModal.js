@@ -20,7 +20,7 @@ import { Button, Label, FormText, Form, Input } from "reactstrap";
 import { useDispatch } from "react-redux";
 import { useAddNewUser } from "../../../core/services/api/Admin/handelUsers";
 import { useFormik } from "formik";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { validationSchemaForAddNewUser } from "../../../core/services/validation/AdminPanel";
 import { useQueryClient } from "@tanstack/react-query";
 

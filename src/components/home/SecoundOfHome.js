@@ -44,7 +44,7 @@ const SecoundOfHome = (DashBoardReport) => {
         },
         track: {
           background: "#ebe9f1",
-          strokeWidth: "50%",
+          strokeWidth: "70%",
         },
         dataLabels: {
           name: {
@@ -77,7 +77,7 @@ const SecoundOfHome = (DashBoardReport) => {
     },
     grid: {
       padding: {
-        bottom: 30,
+        bottom: 10,
       },
     },
   };

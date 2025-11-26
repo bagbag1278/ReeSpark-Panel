@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 // ** Custom Components
 import Avatar from "@components/avatar";
-
+import "../../../../App.css";
 // ** Third Party Components
 import {
   User,
@@ -49,8 +49,8 @@ const UserDropdown = () => {
   const handelGoToUserDetails = () => {
     navigate(`UserPage/${userId}`);
   };
-  const Roles = getItem("roles");
-  console.log(Roles, "Roles");
+  const Roles = Array.isArray(getItem("roles")) ? getItem("roles") : [];
+
 
   const handleSuspendedClick = () => {
     return MySwal.fire({
@@ -85,12 +85,10 @@ const UserDropdown = () => {
             Mehrab
           </span>
           <span className="user-status">
-            {Roles.includes("Admin") && Roles.includes("Teacher")
+            {Roles.includes("admin")
               ? "ادمین و استاد"
-              : Roles.includes("Admin")
+              : Roles.includes("admin")
               ? "ادمین"
-              : Roles.includes("Teacher")
-              ? "استاد"
               : ""}
           </span>
         </div>
