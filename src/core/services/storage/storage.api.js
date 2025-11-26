@@ -1,17 +1,24 @@
 const setItem = (key, value) => {
-  localStorage.setItem(key, JSON.stringify(value));
+  if (typeof value === "object") {
+    localStorage.setItem(key, JSON.stringify(value));
+  } else {
+    localStorage.setItem(key, value);
+  }
 };
 
 const getItem = (key) => {
   const result = localStorage.getItem(key);
-  console.log("test", result);
-  if (result != "undefined") return JSON.parse(result);
-  return false;
+  if (result === null) return null;
+
+  try {
+    return JSON.parse(result); // اگر JSON باشد پارس می‌شود
+  } catch (err) {
+    return result; // اگر JSON نبود (مثل توکن)، همان string برگشت داده می‌شود
+  }
 };
 
 const getItemGeneric = (key) => {
-  if (localStorage.getItem(key)) return localStorage.getItem(key);
-  return false;
+  return localStorage.getItem(key) ?? null;
 };
 
 const setItemGeneric = (key, value) => {
@@ -19,7 +26,6 @@ const setItemGeneric = (key, value) => {
 };
 
 const removeItem = (key) => {
-  if (getItem(key) === false) return false;
   localStorage.removeItem(key);
 };
 

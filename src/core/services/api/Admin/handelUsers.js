@@ -2,15 +2,16 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { ApiRoutes } from "../apiRouter/ApiRoutes";
 import http from "../../../interceptor/interceptor";
 
+
 const GetAllUsers = async ({
-  PageNumber,
+  currentPage,
   rowsPerPage,
   debouncedSearchQuery,
   IsActiveUser,
   roleId,
 }) => {
   const AllParams = {
-    PageNumber: PageNumber ? PageNumber : 1,
+    PageNumber: currentPage ? currentPage : 1,
     RowsOfPage: rowsPerPage ? rowsPerPage : 10,
     // Query: searchTerm ? searchTerm : undefined,
     Query: debouncedSearchQuery ? debouncedSearchQuery : undefined,
@@ -28,7 +29,7 @@ const GetAllUsers = async ({
   }
 };
 export const useGetAllUsers = ({
-  PageNumber,
+  currentPage,
   rowsPerPage,
   debouncedSearchQuery,
   IsActiveUser,
@@ -37,7 +38,7 @@ export const useGetAllUsers = ({
   return useQuery({
     queryKey: [
       "GetAllUsers",
-      PageNumber,
+      currentPage,
       rowsPerPage,
       debouncedSearchQuery,
       IsActiveUser,
@@ -45,7 +46,7 @@ export const useGetAllUsers = ({
     ],
     queryFn: () => {
       return GetAllUsers({
-        PageNumber,
+        currentPage,
         rowsPerPage,
         debouncedSearchQuery,
         IsActiveUser,
@@ -117,22 +118,20 @@ export const useAddNewUser = () => {
 //get All Courses
 
 const GetAllCourses = async ({
-  PageNumber,
+  currentPage,
   rowsPerPage,
   debouncedSearchQuery,
   SortingCol,
   SortType,
 }) => {
   const AllParams = {
-    PageNumber: PageNumber ?? 1,
-    RowsOfPage: rowsPerPage ?? 10,
-    Query: debouncedSearchQuery || undefined,
-
-    // ترتیب درست:
-    SortingCol: SortingCol || undefined,
-    SortType: SortType || undefined,
+    PageNumber: currentPage ? currentPage : 1,
+    RowsOfPage: rowsPerPage ? rowsPerPage : 10,
+    Query: debouncedSearchQuery ? debouncedSearchQuery : undefined,
+    SortingCol: SortType ? SortType : undefined,
+    SortType: SortingCol ? SortingCol : undefined,
+    // Query: searchTerm ? searchTerm : undefined,
   };
-
   try {
     const response = await http.get(ApiRoutes.PANEL_GET_ALL_COURSES_ADMIN_URL, {
       params: AllParams,
@@ -143,9 +142,8 @@ const GetAllCourses = async ({
     return false;
   }
 };
-
 export const useGetAllCourses = ({
-  PageNumber,
+  currentPage,
   rowsPerPage,
   debouncedSearchQuery,
   SortingCol,
@@ -154,7 +152,7 @@ export const useGetAllCourses = ({
   return useQuery({
     queryKey: [
       "GetAllCourses",
-      PageNumber,
+      currentPage,
       rowsPerPage,
       debouncedSearchQuery,
       SortingCol,
@@ -162,7 +160,7 @@ export const useGetAllCourses = ({
     ],
     queryFn: () => {
       return GetAllCourses({
-        PageNumber,
+        currentPage,
         rowsPerPage,
         debouncedSearchQuery,
         SortingCol,
